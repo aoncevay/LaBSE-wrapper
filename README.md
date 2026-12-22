@@ -119,6 +119,22 @@ library_name: sentence-transformers
 license: apache-2.0
 ---
 
+## Mirror note: rebuild the weights first
+
+This is a mirror of https://huggingface.co/sentence-transformers/LaBSE, with the safetensors weights only. GitHub does not accept files over 100 MB, so these weights are stored as pieces, in folders named after the original file. No Git LFS is needed.
+
+- `model.safetensors` (1,883,734,344 bytes when joined)
+
+After cloning, run:
+
+```bash
+sh rebuild.sh
+```
+
+It joins the pieces, checks them against `SHA256SUMS`, and puts each file where the model expects it. The rest of this file is the original model card.
+
+---
+
 # LaBSE
 This is a port of the [LaBSE](https://tfhub.dev/google/LaBSE/1) model to PyTorch. It can be used to map 109 languages to a shared vector space.
 
